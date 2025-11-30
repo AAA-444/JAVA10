@@ -1,0 +1,30 @@
+class MyThread extends Thread { 
+    // Constructor 
+
+    public MyThread(String threadName) { 
+        // Call the base class constructor using super 
+        super(threadName); 
+        // Start the thread 
+        start(); 
+    } 
+ 
+    // Run method to be executed when the thread starts 
+    @Override 
+    public void run() { 
+        // Displaying the current thread's name 
+        System.out.println("Thread: " + Thread.currentThread().getName() + " is running."); 
+    } 
+} 
+ 
+public class ThreadExample { 
+    public static void main(String[] args) { 
+        // Displaying the main thread's name 
+        System.out.println("Main Thread: " + Thread.currentThread().getName()); 
+ 
+        // Create an instance of MyThread (child thread) 
+        MyThread myThread = new MyThread("ChildThread"); 
+ 
+        // Continue with the main thread's execution 
+        System.out.println("Main Thread continues its execution."); 
+    } 
+} 
